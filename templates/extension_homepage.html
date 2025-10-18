@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Extension Homepage</title>
+</head>
+<body>
+    <h1>Your Passwords</h1>
+    <ul>
+        {% for password in passwords %}
+            <li>{{ password.username }} - {{ password.password }} - {{ password.website }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

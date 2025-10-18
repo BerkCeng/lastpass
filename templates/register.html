@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LastPass Register</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #e63757;
+        --secondary-color: #f4f4f4;
+        --dark-color: #333;
+        --third-color: rgb(151, 133, 98);
+        --green-color: #2ecc71;
+        --grey-color: #7f8c8d;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: var(--secondary-color);
+      }
+      .app-bar {
+        width: 100%;
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 10px 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+      .app-bar img {
+        height: 35px;
+      }
+      .content-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        margin-top: 300px;
+        gap: 20px;
+      }
+      .text-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        width: 350px;
+      }
+      .register-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        width: 350px; /* Esnek genişlik verildi */
+        text-align: center;
+      }
+      .register-container h1 {
+        font-size: 24px;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+      .register-container input {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+      .register-container input:focus {
+        outline: none;
+        border-color: var(--dark-color);
+      }
+      .error-message {
+        font-size: 12px;
+        color: var(--third-color);
+        text-align: left;
+        margin-top: -8px;
+        margin-bottom: 8px;
+      }
+      .register-container button {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 20px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .register-container button:disabled {
+        background-color: rgba(230, 55, 87, 0.5);
+        cursor: not-allowed;
+      }
+      .register-container button:hover:enabled {
+        background-color: #d32f4f;
+      }
+      .checklist {
+        list-style-type: none;
+        padding-left: 0;
+        color: var(--grey-color);
+      }
+
+      .checklist li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+      }
+
+      .checklist li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--green-color);
+      }
+      .text-container img {
+        max-width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-bar">
+      <img src="/static/images/lastpass.png" alt="LastPass Logo" />
+    </div>
+
+    <div class="content-container">
+      <div class="text-container">
+        <h2>
+          One password<span style="color: var(--primary-color); font-size: 32px"
+            >.</span
+          >
+        </h2>
+        <h2 style="margin-top: -20px">
+          Zero headaches<span
+            style="color: var(--primary-color); font-size: 32px"
+            >.</span
+          >
+        </h2>
+        <p
+          style="
+            border-left: 2px solid var(--primary-color);
+            padding-left: 10px;
+            font-size: 14px;
+          "
+        >
+          LastPass takes care of the rest.
+        </p>
+        <img src="/static/images/register.png" alt="LastPass Logo" />
+
+        <h3>Free features</h3>
+        <ul class="checklist">
+          <li>Secure password vault</li>
+          <li>Access on one device type</li>
+          <li>One-to-one sharing</li>
+          <li>Save and fill passwords</li>
+          <li>Password generator</li>
+          <li>Secure notes</li>
+          <li>Security Dashboard and Score</li>
+          <li>Dark Web Monitoring</li>
+          <li>Basic Support</li>
+          <li>Multifactor authentication</li>
+          <li>LastPass Authenticator</li>
+        </ul>
+
+        <h3>Premium features</h3>
+        <ul class="checklist">
+          <li>One-to-many sharing</li>
+          <li>Emergency access</li>
+          <li>Advanced multifactor options</li>
+          <li>Priority tech support</li>
+          <li>LastPass for Applications</li>
+          <li>1 GB encrypted file storage</li>
+          <li>Personal Support</li>
+        </ul>
+
+        <p style="font-size: 12px">
+          When your Premium trial ends, you'll still have access to LastPass
+          Free features. Upgrade to Premium at any time for just $3 per month,
+          billed annually.
+        </p>
+      </div>
+
+      <div class="register-container">
+        <h1>LastPass Register</h1>
+        <form id="register-form" method="POST" action="/register">
+          <div>
+            <input
+              type="email"
+              id="username"
+              name="username"
+              placeholder="Email address"
+              required
+            />
+            <div class="error-message" id="email-error">
+              Please enter a valid email address
+            </div>
+          </div>
+          <div>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Master Password"
+              required
+            />
+            <div class="error-message" id="password-error">
+              Please enter a password
+            </div>
+          </div>
+          <div>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm_password"
+              placeholder="Confirm Password"
+              required
+            />
+            <div class="error-message" id="confirm-password-error">
+              Passwords do not match
+            </div>
+          </div>
+          <button type="submit" id="register-button" disabled>REGISTER</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const emailInput = document.getElementById("username");
+      const passwordInput = document.getElementById("password");
+      const confirmPasswordInput = document.getElementById("confirm-password");
+      const registerButton = document.getElementById("register-button");
+
+      function checkInputs() {
+        registerButton.disabled = !(
+          emailInput.value &&
+          passwordInput.value &&
+          confirmPasswordInput.value &&
+          passwordInput.value === confirmPasswordInput.value
+        );
+      }
+
+      emailInput.addEventListener("input", checkInputs);
+      passwordInput.addEventListener("input", checkInputs);
+      confirmPasswordInput.addEventListener("input", checkInputs);
+    </script>
+  </body>
+</html>

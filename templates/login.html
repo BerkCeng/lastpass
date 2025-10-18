@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LastPass Login</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #e63757;
+        --secondary-color: #f4f4f4;
+        --dark-color: #333;
+        --third-color: rgb(151, 133, 98);
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: var(--secondary-color);
+      }
+
+      .app-bar {
+        width: 100%;
+        background-color: var(--secondary-color);
+
+        padding: 10px 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+
+      .app-bar img {
+        height: 35px;
+      }
+
+      .login-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        width: 300px;
+        text-align: center;
+        margin-top: 60px;
+      }
+
+      .login-container h1 {
+        font-size: 24px;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+
+      .login-container input {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .login-container input:focus {
+        outline: none;
+        border-color: var(--dark-color);
+      }
+
+      .error-message {
+        font-size: 12px;
+        color: var(--third-color);
+        text-align: left;
+        margin-top: -8px;
+        margin-bottom: 8px;
+      }
+
+      .login-container button {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 20px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .login-container button:disabled {
+        background-color: rgba(230, 55, 87, 0.5);
+        cursor: not-allowed;
+      }
+
+      .login-container button:hover:enabled {
+        background-color: #d32f4f;
+      }
+      .password-field {
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+
+      .password-field input {
+        width: calc(100% - 20px);
+      }
+
+      .password-field .toggle-password {
+        position: absolute;
+        right: 10px;
+        cursor: pointer;
+      }
+
+      .toggle-password.open::before {
+        content: "\f070";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+      }
+
+      .toggle-password.closed::before {
+        content: "\f06e";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+      }
+      .login-actions a {
+        margin-left: 40%;
+        text-decoration: none;
+        color: #0073e6;
+        font-size: 12px;
+      }
+      .login-actions {
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-bar">
+      <img src="/static/images/lastpass.png" alt="LastPass Logo" />
+    </div>
+
+    <div class="login-container">
+      <h1>LastPass</h1>
+      <div class="login-actions">
+        LOG IN <a href="/register">or create an account</a>
+      </div>
+
+      <form id="login-form" method="POST" action="/login">
+        <div>
+          <input
+            type="email"
+            id="username"
+            name="username"
+            placeholder="Email address"
+            required
+          />
+          <div class="error-message" id="email-error">
+            Please enter a valid email address
+          </div>
+        </div>
+        <div>
+          <div class="password-field">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Master Password"
+              required
+            />
+            <span
+              class="toggle-password closed"
+              onclick="togglePassword()"
+            ></span>
+          </div>
+          <div class="error-message" id="password-error">
+            Please enter a password
+          </div>
+        </div>
+        <button type="submit" id="login-button" disabled>LOG IN</button>
+      </form>
+    </div>
+
+    <script>
+      function togglePassword() {
+        const passwordField = document.getElementById("password");
+        const togglePasswordIcon = document.querySelector(".toggle-password");
+        const type = passwordField.type === "password" ? "text" : "password";
+        passwordField.type = type;
+        togglePasswordIcon.classList.toggle("open");
+        togglePasswordIcon.classList.toggle("closed");
+      }
+
+      const emailInput = document.getElementById("username");
+      const passwordInput = document.getElementById("password");
+      const loginButton = document.getElementById("login-button");
+
+      function checkInputs() {
+        loginButton.disabled = !(emailInput.value && passwordInput.value);
+      }
+
+      emailInput.addEventListener("input", checkInputs);
+      passwordInput.addEventListener("input", checkInputs);
+    </script>
+  </body>
+</html>
